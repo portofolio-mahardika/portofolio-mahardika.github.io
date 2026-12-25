@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio Mahardika</title>
+<meta name="description" content="Portofolio Mahardika Hilmy, mahasiswa Teknik Sistem Energi ITPLN: audit energi gedung, gedung hijau, energi terbarukan, dan aplikasi web untuk pekerjaan teknik.">
+<meta name="author" content="Mahardika Hilmy Dzaky Hidayah">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B2230">
+
+<!-- Open Graph: dipakai WhatsApp, LinkedIn, dan formulir web untuk pratinjau tautan.
+     og:url dan og:image butuh alamat web publik, jadi ditambahkan setelah situs online. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Portofolio Mahardika">
+<meta property="og:title" content="Portofolio Mahardika">
+<meta property="og:description" content="Energi terbarukan di hulu, gedung hijau di hilir. Pengalaman magang di pembangkit dan audit energi gedung, beserta proyek dan risetnya.">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B2230'/%3E%3Cg fill='%238CE3C0' transform='translate(16 17)'%3E%3Cpath id='b' d='M0 0C2-2 2-8 .4-13H-.4C-1.4-8-1.6-3 0 0Z'/%3E%3Cpath d='M0 0C2-2 2-8 .4-13H-.4C-1.4-8-1.6-3 0 0Z' transform='rotate(120)'/%3E%3Cpath d='M0 0C2-2 2-8 .4-13H-.4C-1.4-8-1.6-3 0 0Z' transform='rotate(240)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@5.3.0/index.css">
+<!-- defer: hero tampil dulu tanpa menunggu Tailwind selesai diunduh -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+
+<!-- Warna dan huruf yang dikenali Tailwind (mis. bg-navy, text-redup) -->
+<style type="text/tailwindcss">
+  @theme inline {
+    --font-sans: var(--huruf);
+    --color-navy: var(--navy);
+    --color-navy-gelap: var(--navy-gelap);
+    --color-garis: var(--garis);
+    --color-kertas: var(--kertas);
+    --color-panel: var(--panel);
+    --color-tepi: var(--tepi);
+    --color-teks: var(--teks);
+    --color-redup: var(--redup);
+    --color-hijau: var(--hijau);
+    --color-hijau-tua: var(--hijau-tua);
+    --color-mint: var(--mint);
+  }
+</style>
+
+<style>
+  /* ---------- Warna dan huruf: ubah di sini untuk mengganti tema ---------- */
+  :root {
+    --navy: #0B2230;      --navy-gelap: #07171F;  --navy-isi: #14384A;
+    --garis: #BFE0EE;     /* garis gambar teknik di atas navy */
+    --kertas: #FAFAF6;    --panel: #EBF1ED;       --tepi: #D0DAD5;
+    --teks: #0B2230;      --redup: #4B5F69;
+    --hijau: #047857;     --hijau-tua: #064E3B;   --mint: #8CE3C0;
+    --huruf: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --sisi: clamp(20px, 5vw, 64px);
+  }
+
+  /* Warna langit hero pada pukul 17.30, dari atas ke cakrawala. JavaScript menggantinya saat jam digeser.
+     Didaftarkan sebagai <color> supaya pergantiannya halus. */
+  @property --langit1 { syntax: "<color>"; inherits: true; initial-value: #123648; }
+  @property --langit2 { syntax: "<color>"; inherits: true; initial-value: #41718A; }
+  @property --langit3 { syntax: "<color>"; inherits: true; initial-value: #C3C9BD; }
+  @property --langit4 { syntax: "<color>"; inherits: true; initial-value: #F6C98E; }
+
+  /* Urutan lapisan: kelas Tailwind (utilities) selalu menang atas aturan di bawah ini */
+  @layer theme, base, components, utilities;
+
+  /* ---------- Dasar ---------- */
+  @layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--kertas); color: var(--teks); font: 400 17px/1.6 var(--huruf); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+  }
+
+  @layer components {
+  .wadah { width: min(1200px, 100% - 2 * var(--sisi)); margin-inline: auto; }
+  .judul { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -.022em; max-width: 24ch; }
+  .lompat { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 8px; }
+  .lompat:focus { top: 12px; }
+  [data-icon] { display: inline-block; width: 20px; height: 20px; flex: none; }
+  [data-icon] svg { display: block; width: 100%; height: 100%; }
+
+  .tombol { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 1.5px solid transparent; border-radius: 10px; font: 650 17px/1.2 var(--huruf); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+  .tombol.hijau { background: var(--hijau); color: #fff; }
+  .tombol.hijau:hover { background: var(--hijau-tua); }
+
+  /* ---------- Navigasi ---------- */
+  .kepala { position: sticky; top: 0; z-index: 40; height: 72px; margin-bottom: -72px; color: var(--teks-hero, #fff); transition: background-color .25s, color .25s, box-shadow .25s; }
+  .kepala .wadah { height: 100%; display: flex; align-items: center; gap: 28px; }
+  .kepala.padat { background: var(--kertas); color: var(--teks); box-shadow: 0 1px 0 var(--tepi); }
+  .merek { margin-right: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 18px; font-weight: 750; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .merek svg { width: 30px; height: 30px; fill: currentColor; }
+  .merek span { opacity: 0; transition: opacity .25s; }
+  .padat .merek span, .menu-terbuka .merek span { opacity: 1; }
+  .menu { display: flex; align-items: center; gap: 26px; }
+  .menu a { position: relative; font-size: 16px; font-weight: 550; text-decoration: none; padding: 10px 0; }
+  .menu a:not(.ajak)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+  .menu a:not(.ajak):hover::after, .menu a[aria-current]::after { transform: scaleX(1); }
+  .menu .ajak { border: 1.5px solid currentColor; border-radius: 8px; padding: 9px 16px; }
+  .kepala.padat .ajak { background: var(--hijau); border-color: var(--hijau); color: #fff; }
+  .kepala.padat .ajak:hover { background: var(--hijau-tua); }
+  .buka-menu { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; margin-right: -12px; background: none; border: 0; color: inherit; font: 650 16px/1 var(--huruf); cursor: pointer; }
+  @media (max-width: 940px) {
+    .buka-menu { display: inline-flex; }
+    .menu { position: absolute; inset: 72px 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--sisi) 24px; background: var(--kertas); color: var(--teks); box-shadow: 0 18px 30px -18px #0B223066; }
+    .menu a { padding: 13px 0; border-bottom: 1px solid var(--tepi); font-size: 17px; }
+    .menu a:not(.ajak)::after { display: none; }
+    .menu .ajak { margin-top: 18px; border: 0; background: var(--hijau); color: #fff; text-align: center; padding: 14px; }
+    .menu-terbuka { background: var(--kertas); color: var(--teks); }
+    .menu-terbuka .menu { display: flex; }
+  }
+
+  /* ---------- Hero: lanskap yang sebenarnya kurva daya 24 jam ----------
+     --t = tinggi gambar lanskap */
+  .hero { --t: clamp(210px, min(37svh, 62vw), 420px); --teks-hero: #fff; display: flex; flex-direction: column; min-height: min(100svh, 1000px);
+    transition: --langit1 .35s, --langit2 .35s, --langit3 .35s, --langit4 .35s; }
+  .hero.berjalan { transition: none; }
+  .langit { flex: 1; display: flex; flex-direction: column; padding-top: 72px; color: var(--teks-hero); overflow: hidden;
+    background: linear-gradient(to top, var(--langit4) calc(var(--t) * .28), var(--langit3) calc(var(--t) * .52), var(--langit2) calc(var(--t) * .84), var(--langit1) calc(var(--t) * 1.2)); }
+  .sapa { padding-top: clamp(14px, 4.5svh, 64px); margin-bottom: calc(var(--t) * -.24); position: relative; z-index: 1; pointer-events: none; }
+  .sapa a { pointer-events: auto; }
+  .sapa .nama { font-size: 18px; font-weight: 650; }
+  .sapa h1 { margin-top: 12px; font-size: clamp(35px, min(4.9vw, 8.3svh), 66px); font-weight: 750; line-height: 1.06; letter-spacing: -.03em; }
+  .sapa h1 span { display: block; }
+  .sapa .ringkas { margin-top: 16px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; max-width: 62ch; }
+  @media (min-width: 700px) { .sapa .ringkas { max-width: min(62ch, 70vw); } }
+  .sapa .aksi { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .utama { background: var(--mint); color: var(--navy); }
+  .hero .utama:hover { background: #fff; }
+  .hero .samping { border-color: currentColor; color: inherit; }
+  .hero .samping:hover { background: #ffffff2e; }
+  .hero.terang .utama { background: var(--hijau); color: #fff; }
+  .hero.terang .utama:hover { background: var(--hijau-tua); }
+  #adegan { display: block; width: 100%; height: var(--t); flex: none; margin-top: auto; overflow: visible; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+  #adegan .turbin, #adegan .gedung, #adegan .kaca, #adegan .sorot { transition: fill .4s; }
+  .baling { animation: putar var(--p, 9s) linear infinite; }
+  @keyframes putar { to { transform: rotate(360deg); } }
+
+  .panel-jam { position: relative; z-index: 2; background: var(--navy-gelap); color: #fff; padding-bottom: 20px; }
+  .sumbu { position: relative; height: 24px; font-size: 13px; color: #B9CCD5; }
+  .sumbu span { position: absolute; top: 0; left: calc(14px + (100% - 28px) * var(--j) / 24); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  #jam { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: -22px 0 -2px; background: none; cursor: ew-resize; }
+  #jam::-webkit-slider-runnable-track { height: 4px; background: #8FB4C4; }
+  #jam::-moz-range-track { height: 4px; background: #8FB4C4; }
+  #jam::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12px; border-radius: 50%; background: #fff; border: 7px solid var(--hijau); box-shadow: 0 0 0 2px #fff; }
+  #jam::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 7px solid var(--hijau); box-shadow: 0 0 0 2px #fff; }
+  .baca { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px 28px; margin-top: 10px; }
+  .baca .pukul { font-size: 30px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; min-width: 3.1ch; }
+  .baca .bauran { display: flex; flex-wrap: wrap; gap: 2px 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .baca .bauran span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 2px; background: var(--w); border: 1px solid #ffffff59; }
+  .baca .cerita { font-size: 15px; color: #C6D6DD; }
+  .putar { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 13px; border: 1.5px solid #6E8D9B; border-radius: 8px; background: none; color: #fff; font: 600 15px/1 var(--huruf); cursor: pointer; }
+  .putar:hover { border-color: #fff; }
+  .putar .jeda, .putar.jalan .main { display: none; }
+  .putar.jalan .jeda { display: inline-block; }
+  .kiri-jam { display: flex; align-items: center; gap: 18px; }
+  @media (max-width: 860px) {
+    .baca { grid-template-columns: 1fr; }
+    .kiri-jam { justify-content: space-between; flex-direction: row-reverse; }
+  }
+
+  /* ---------- Gambar teknik (dipakai di ringkasan, proyek, dan kontak) ---------- */
+  .papan { container-type: inline-size; background-color: var(--navy);
+    background-image: linear-gradient(#BFE0EE14 1px, transparent 1px), linear-gradient(90deg, #BFE0EE14 1px, transparent 1px);
+    background-size: 24px 24px; color: var(--garis); }
+  .gbr { display: block; width: 100%; height: auto; fill: none; stroke: var(--garis); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .papan > .gbr { height: 100%; }
+  .papan li .gbr { max-width: 170px; }
+  .gbr * { vector-effect: non-scaling-stroke; }
+  .gbr.tinta { stroke: var(--navy); }          /* versi di atas kertas */
+  .gbr.tinta .isi { fill: var(--panel); }
+  .gbr.tinta .m { stroke: var(--hijau); }
+  .gbr.tinta .mi { fill: var(--hijau); }
+  .gbr.tinta .mt { fill: #0478572e; }
+  .gbr .isi { fill: var(--navy-isi); }
+  .gbr .tipis { stroke-width: 1; opacity: .6; }
+  .gbr .putus { stroke-dasharray: 5 5; }
+  .gbr .m { stroke: var(--mint); }
+  .gbr .mi { fill: var(--mint); stroke: none; }
+  .gbr .mt { fill: #8CE3C040; }
+  .gbr text { fill: var(--garis); stroke: none; font: 600 15px var(--huruf); }
+  .gbr text.b { font-size: 18px; font-weight: 700; fill: #fff; }
+  .gbr text.n { fill: var(--navy); }
+  @container (max-width: 520px) { .gbr.luas text, .gbr.luas text.b { font-size: 23px; } }
+
+  /* ---------- Kop gambar (identitas) ---------- */
+  .kop { border: 1.5px solid var(--navy); }
+  .kop > div { display: grid; grid-template-columns: 118px 1fr; border-top: 1px solid var(--tepi); }
+  .kop > div:first-of-type { border-top: 0; }
+  .kop dt { padding: 12px 0 12px 16px; color: var(--redup); font-size: 15px; }
+  .kop dd { margin: 0; padding: 12px 16px; font-weight: 550; line-height: 1.5; font-size: 16px; }
+  @media (max-width: 500px) { .kop > div { grid-template-columns: 98px 1fr; } .kop dt { padding-left: 12px; } .kop dd { padding-inline: 8px 12px; } }
+
+  /* ---------- Linimasa bergaya Gantt ---------- */
+  .gantt { --kiri: 330px; --bulan: 17; border-top: 1.5px solid var(--navy); }
+  .gantt .bulan, .gantt summary { display: grid; grid-template-columns: var(--kiri) 1fr 44px; }
+  .bulan { font-size: 13px; color: var(--redup); }
+  .bulan > div { position: relative; height: 56px; }
+  .bulan > div span { position: absolute; bottom: 5px; left: calc(var(--n) / var(--bulan) * 100% + 5px); }
+  .bulan > div b { position: absolute; top: 6px; left: calc(var(--n) / var(--bulan) * 100% + 5px); color: var(--teks); font-size: 15px; }
+  .baris { border-top: 1px solid var(--tepi); }
+  .baris summary { align-items: center; cursor: pointer; list-style: none; min-height: 84px; }
+  .baris summary::-webkit-details-marker { display: none; }
+  .baris h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+  .baris .peran { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.45; color: var(--redup); }
+  .baris .info { padding: 14px 20px 14px 0; }
+  .baris .panah { justify-self: end; transition: transform .2s; }
+  .baris[open] .panah { transform: rotate(180deg); }
+  .baris summary:hover h3 { color: var(--hijau); }
+  .baris summary:hover .peran { color: var(--redup); }
+  .lajur { position: relative; align-self: stretch; background: repeating-linear-gradient(90deg, #0B223014 0 1px, transparent 1px calc(100% / var(--bulan))); }
+  .lajur::before { content: ""; position: absolute; inset-block: 0; left: calc(3 / var(--bulan) * 100%); width: calc(13 / var(--bulan) * 100%); background: #0478571a; }
+  .batang { position: absolute; top: calc(50% - 14px); height: 28px; left: calc(var(--a) / var(--bulan) * 100%); width: calc((var(--b) - var(--a)) / var(--bulan) * 100%); border-radius: 4px; background: var(--navy); }
+  .periode { position: absolute; top: calc(50% - 12px); line-height: 24px; white-space: nowrap; font-size: 14px; font-weight: 650; left: calc(var(--b) / var(--bulan) * 100% + 10px); }
+  .periode.kiri { left: auto; right: calc((var(--bulan) - var(--a)) / var(--bulan) * 100% + 10px); }
+  .periode.dalam { left: calc(var(--a) / var(--bulan) * 100% + 12px); color: #fff; }
+  .batang.org { background: var(--hijau); }
+  .rincian { display: grid; grid-template-columns: var(--kiri) 1fr; padding: 6px 44px 32px 0; }
+  .rincian dl { margin: 0; padding-right: 32px; font-size: 15px; }
+  .rincian dt { color: var(--redup); }
+  .rincian dd { margin: 0 0 10px; font-weight: 600; }
+  .butir { margin: 0; padding: 0; list-style: none; max-width: 68ch; }
+  .butir li { position: relative; padding-left: 22px; }
+  .butir li + li { margin-top: 8px; }
+  .butir li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 9px; height: 2px; background: var(--hijau); }
+  @media (max-width: 860px) {
+    .gantt { --kiri: 100%; }
+    .gantt .bulan { display: block; }
+    .bulan .petunjuk { display: block; padding: 12px 0 0; font-size: 15px; }
+    .bulan > div span { display: none; }
+    .bulan > div { height: 34px; }
+    .gantt summary { grid-template-columns: 1fr 32px; padding: 16px 0; }
+    .baris .info { padding: 0 12px 10px 0; }
+    .lajur { grid-column: 1 / -1; grid-row: 2; height: 40px; }
+    .rincian { display: block; padding: 0 0 26px; }
+    .rincian dl { display: grid; grid-template-columns: 104px 1fr; padding: 0 0 14px; }
+    .rincian dd { margin-bottom: 6px; }
+  }
+
+  /* ---------- Proyek ---------- */
+  .saring { display: flex; flex-wrap: wrap; gap: 8px; }
+  .saring button { min-height: 44px; padding: 0 16px; border: 1.5px solid #9FB1AA; border-radius: 8px; background: none; color: var(--teks); font: 600 16px/1.2 var(--huruf); cursor: pointer; transition: background-color .2s, color .2s; }
+  .saring button:hover { border-color: var(--navy); }
+  .saring button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .galeri { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .kartu { position: relative; display: flex; flex-direction: column; grid-column: span 5; background: #fff; border-radius: 14px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+  .kartu.lebar { grid-column: span 7; }
+  .galeri[data-n="1"] .kartu { grid-column: 1 / -1; }
+  .galeri[data-n="2"] .kartu { grid-column: span 6; }
+  .galeri[data-n="2"] .papan { height: clamp(220px, 28vw, 400px); }
+  .galeri[data-n="3"] .kartu { grid-column: span 4; }
+  @media (hover: hover) { .kartu:hover { transform: translateY(-4px); box-shadow: 0 22px 36px -24px #0B223099; } }
+  .kartu .papan { height: clamp(220px, 25vw, 312px); }
+  .kartu .naskah { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 22px; }
+  .kartu h3 { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
+  .kartu .naskah p { margin-top: 8px; color: var(--redup); }
+  .kartu .bawah { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 15px; }
+  .kartu .buka { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--hijau); font: 700 16px/1.4 var(--huruf); cursor: pointer; }
+  .kartu .buka::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .kartu .buka:focus-visible { outline: 0; }
+  .kartu .buka:focus-visible::after { outline: 3px solid var(--hijau); outline-offset: -4px; }
+  .kartu .buka [data-icon] { transition: transform .2s; }
+  .kartu:hover .buka [data-icon] { transform: translateX(4px); }
+  @media (max-width: 860px) {
+    .galeri[data-n] .kartu { grid-column: span 6; }
+    .galeri[data-n="1"] .kartu, .galeri[data-n="3"] .kartu:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 620px) { .galeri[data-n] .kartu { grid-column: 1 / -1; } }
+
+  dialog { width: min(920px, 100% - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--teks); overflow: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: #07171Fcc; }
+  html:has(dialog[open]) { overflow: hidden; padding-right: var(--bilah-gulir, 0); } /* halaman di belakang tidak ikut tergulir atau bergeser */
+  dialog .papan { height: clamp(180px, min(36vh, 58vw), 330px); }
+  dialog .tutup { position: sticky; top: 12px; float: right; z-index: 2; margin: 12px 12px -56px 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 8px; background: #fff; color: var(--teks); font: 650 15px/1 var(--huruf); cursor: pointer; box-shadow: 0 2px 10px #07171f40; }
+  .lembar { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px 44px; padding: 32px 36px 36px; }
+  .lembar h3 { font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+  .lembar h4 { margin: 20px 0 8px; font-size: 17px; font-weight: 700; }
+  .lembar .teks > p { margin-top: 10px; }
+  .lembar dl { margin: 0; align-self: start; border-top: 1.5px solid var(--navy); font-size: 15px; }
+  .lembar dl div { padding: 10px 0; border-bottom: 1px solid var(--tepi); }
+  .lembar dt { color: var(--redup); }
+  .lembar dd { margin: 0; font-weight: 600; }
+  @media (max-width: 760px) { .lembar { grid-template-columns: 1fr; padding: 24px 20px 28px; } .lembar h3 { font-size: 23px; } }
+
+  /* ---------- Keahlian ---------- */
+  .alat { margin: 0; }
+  .alat div { padding: 13px 0; border-top: 1px solid var(--tepi); }
+  .alat dt { font-weight: 700; }
+  .alat dd { margin: 1px 0 0; font-size: 16px; line-height: 1.5; color: var(--redup); }
+  .andal::after { content: ""; display: inline-block; width: 10px; height: 10px; margin-left: 9px; border-radius: 50%; background: var(--hijau); vertical-align: .04em; }
+
+  /* ---------- Kontak ---------- */
+  .topik { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 0; padding: 0; }
+  .topik label { position: relative; }
+  .topik input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .topik span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #6E8D9B; border-radius: 8px; font-weight: 600; font-size: 16px; transition: background-color .2s, color .2s; }
+  .topik label:hover span { border-color: #fff; }
+  .topik input:checked + span { background: var(--mint); border-color: var(--mint); color: var(--navy); }
+  .topik input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+  .saluran { display: flex; align-items: center; gap: 18px; padding: 18px 4px; border-top: 1px solid #ffffff33; }
+  .saluran a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 18px; text-decoration: none; }
+  .saluran a > [data-icon] { width: 26px; height: 26px; color: var(--mint); }
+  .saluran strong { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .saluran small { display: block; font-size: 16px; color: #C6D6DD; overflow-wrap: anywhere; line-height: 1.4; }
+  .saluran a:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .salin { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 11px; border: 1.5px solid #6E8D9B; border-radius: 8px; background: none; color: #fff; font: 600 15px/1 var(--huruf); cursor: pointer; }
+  .salin:hover { border-color: #fff; }
+  #penutup { height: clamp(110px, 17vw, 210px); opacity: .5; overflow: visible; }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+
+<body>
+<a class="lompat" href="#ringkasan">Langsung ke isi</a>
+
+<!-- ==================== NAVIGASI ==================== -->
+<header class="kepala" id="kepala">
+  <div class="wadah">
+    <a class="merek" href="#beranda" aria-label="Mahardika Hilmy, ke atas halaman"><svg viewBox="-16 -17 32 32" aria-hidden="true"><path id="bilah" d="M0 0C2.600-2.400 2.400-9.500.5-15h-1C-1.800-9.500-2-3.500 0 0Z"/><use href="#bilah" transform="rotate(120)"/><use href="#bilah" transform="rotate(240)"/></svg><span>Mahardika Hilmy</span></a>
+    <nav class="menu" id="menu" aria-label="Navigasi utama">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#forum">Forum</a>
+      <a class="ajak" href="#kontak">Ajak Berkolaborasi</a>
+    </nav>
+    <button class="buka-menu" id="buka-menu" type="button" aria-expanded="false" aria-controls="menu"><span data-icon="menu"></span>Menu</button>
+  </div>
+</header>
+
+<main>
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="beranda">
+  <div class="langit">
+    <div class="wadah sapa">
+      <p class="nama">Mahardika Hilmy Dzaky Hidayah</p>
+      <h1><span>Energi terbarukan di hulu,</span> <span>gedung hijau di hilir.</span></h1>
+      <p class="ringkas">Mahasiswa Teknik Sistem Energi ITPLN dengan pengalaman magang di pembangkit listrik dan audit energi gedung. Siap bekerja di lapangan maupun di kantor.</p>
+      <div class="aksi">
+        <a class="tombol utama" href="#proyek">Lihat Proyek</a>
+        <a class="tombol samping" href="#kontak">Ajak Berkolaborasi</a>
+      </div>
+    </div>
+    <svg id="adegan" role="img" aria-label="Lanskap yang dibentuk dari kurva daya 24 jam. Bukit menggambarkan pasokan surya, angin, dan air. Deretan gedung menggambarkan beban listrik tiap jam."></svg>
+  </div>
+  <div class="panel-jam">
+    <input id="jam" type="range" min="0" max="24" step="0.25" value="17.5" aria-label="Geser jam untuk melihat bauran energi">
+    <div class="sumbu" id="sumbu" aria-hidden="true"></div>
+    <div class="wadah baca">
+      <div class="kiri-jam">
+        <button class="putar" id="putar" type="button"><span class="main" data-icon="play"></span><span class="jeda" data-icon="pause"></span><span id="label-putar">Putar 24 jam</span></button>
+        <output class="pukul" id="pukul" for="jam">17.30</output>
+      </div>
+      <p class="bauran"><span style="--w:var(--surya)">Surya <b id="b-surya"></b></span><span style="--w:var(--angin)">Angin <b id="b-angin"></b></span><span style="--w:var(--air)">Air <b id="b-air"></b></span></p>
+      <p class="cerita"><span id="cerita"></span> Kurva ilustrasi sistem hibrida, bukan data operasi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RINGKASAN ==================== -->
+<section id="ringkasan" class="wadah py-16 lg:py-24">
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <h2 class="judul">Saya belajar energi dari dua sisinya: pembangkit dan gedung</h2>
+      <p class="mt-6 max-w-[62ch]">Di PLTMGU Lombok Peaker dan PLTA Cirata, saya belajar operasi, pemeliharaan, dan pengelolaan pembangkit. Di Setjen DPR RI dan ICENERGY Institute, saya bekerja di sisi pemakai: instalasi listrik gedung, audit energi, dan asesmen gedung hijau.</p>
+      <p class="mt-4 max-w-[62ch]">Bekal dari kedua sisi itu saya bawa ke proyek: training kit hybrid untuk praktikum, aplikasi audit debit air, dan riset biomass co-firing.</p>
+    </div>
+    <div class="lg:col-span-5">
+      <dl class="kop" id="kop">
+        <div><dt>Nama</dt><dd>Mahardika Hilmy Dzaky Hidayah</dd></div>
+        <div><dt>Pendidikan</dt><dd>Teknik Sistem Energi (<span lang="en">Energy Systems Engineering</span>), Fakultas Ketenagalistrikan dan Energi Terbarukan, Institut Teknologi PLN</dd></div>
+        <div><dt>Domisili</dt><dd>Jabodetabek (Jakarta Barat dan Depok)</dd></div>
+        <div><dt>Fokus</dt><dd>Audit energi bangunan, efisiensi gedung hijau, energi terbarukan (PLTS, PLTMH, PLTB), sistem ketenagalistrikan, dan perangkat web teknik</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-12">
+    <!-- Metrik 1: empat tempat magang -->
+    <div class="papan rounded-2xl p-6 sm:p-8 lg:col-span-7">
+      <p class="flex items-baseline gap-4 text-white"><b class="text-6xl font-bold leading-none tracking-tight">4</b><span class="text-xl font-semibold leading-snug">tempat magang, dari pembangkit sampai gedung</span></p>
+      <div class="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-10">
+        <div>
+          <p class="border-b border-garis/35 pb-2 font-semibold text-mint">Sisi pembangkit</p>
+          <ul class="mt-4 grid grid-cols-2 gap-5">
+            <li>
+              <svg class="gbr" viewBox="0 0 120 84" aria-hidden="true"><path class="tipis" d="M4 76h112"/><path d="M30 26V12H16V4"/><rect class="isi" x="16" y="36" width="50" height="32" rx="3"/><path d="M20 36v-9h7v9m3 0v-9h7v9m3 0v-9h7v9m3 0v-9h7v9"/><circle class="tipis" cx="28" cy="53" r="6"/><circle class="tipis" cx="44" cy="53" r="6"/><path d="M66 44h7v18h-7"/><rect class="isi" x="73" y="38" width="34" height="28" rx="4"/><path class="m" d="M80 45v14m6-14v14m6-14v14m6-14v14"/><path d="M24 68v8m34-8v8m24-10v10m18-10v10"/></svg>
+              <p class="mt-2 text-[15px] leading-snug"><b class="text-white">Wärtsilä</b><br>PLTMGU Lombok</p>
+            </li>
+            <li>
+              <svg class="gbr" viewBox="0 0 120 84" aria-hidden="true"><path class="tipis" d="M4 76h112"/><path d="M4 28q5-5 10 0t10 0 10 0 8 0"/><path class="tipis" d="M8 38h22M8 48h16M8 58h26"/><path class="isi" d="M42 18h11l30 58H42z"/><path d="M42 44l42 20"/><path d="M42 52l40 19"/><path class="isi" d="M80 48l16-9 16 9v28H80z"/><circle class="m" cx="96" cy="62" r="8"/><path class="m" d="M96 54v16m-8-8h16"/></svg>
+              <p class="mt-2 text-[15px] leading-snug"><b class="text-white">PLTA Cirata</b><br>PLN Nusantara Power</p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="border-b border-garis/35 pb-2 font-semibold text-mint">Sisi gedung</p>
+          <ul class="mt-4 grid grid-cols-2 gap-5">
+            <li>
+              <svg class="gbr" viewBox="0 0 120 84" aria-hidden="true"><path class="tipis" d="M4 76h112"/><rect class="isi" x="34" y="8" width="52" height="68" rx="3"/><path d="M40 20h40"/><circle cx="46" cy="14" r="1.6"/><circle cx="53" cy="14" r="1.6"/><circle class="m" cx="60" cy="14" r="1.6"/><path d="M42 28h8v13h-8zm11 0h8v13h-8zm11 0h8v13h-8zM42 48h8v13h-8zm11 0h8v13h-8z"/><path class="m" d="M71 46l-6 9h7l-5 9"/><path d="M46 28v6m11-6v6m11-6v6M46 48v6m11-6v6"/><path class="tipis" d="M20 76V46h14M100 76V34H86"/></svg>
+              <p class="mt-2 text-[15px] leading-snug"><b class="text-white">Setjen DPR RI</b><br>Gedung dan instalasi</p>
+            </li>
+            <li>
+              <svg class="gbr" viewBox="0 0 120 84" aria-hidden="true"><path class="tipis" d="M4 76h112"/><rect class="isi" x="32" y="24" width="46" height="52" rx="2"/><path d="M40 34h6v7h-6zm12 0h6v7h-6zm12 0h6v7h-6zM40 48h6v7h-6zm12 0h6v7h-6zm12 0h6v7h-6zM51 76V63h8v13"/><path class="m" d="M36 20l8-10h30l-8 10zM46 20l8-10m2 10l8-10"/><circle class="isi" cx="92" cy="52" r="13"/><path class="m" d="M92 52l6-6M84 55a9 9 0 0 1 8-11"/><path d="M101 62l10 11"/></svg>
+              <p class="mt-2 text-[15px] leading-snug"><b class="text-white">ICENERGY Institute</b><br>Audit energi</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Metrik 2-4 -->
+    <ul class="grid divide-y divide-tepi rounded-2xl bg-panel px-6 sm:px-8 lg:col-span-5">
+      <li class="grid grid-cols-[6rem_1fr] items-center gap-4 py-6 sm:grid-cols-[7.6rem_1fr]"><b class="text-[40px] sm:text-5xl font-bold leading-none tracking-tight">3.55</b><span>IPK dari skala 4.00</span></li>
+      <li class="grid grid-cols-[6rem_1fr] items-center gap-4 py-6 sm:grid-cols-[7.6rem_1fr]"><b class="text-[40px] sm:text-5xl font-bold leading-none tracking-tight">63</b><span>pengurus HIMSNER yang saya koordinasikan sebagai ketua himpunan</span></li>
+      <li class="grid grid-cols-[6rem_1fr] items-center gap-4 py-6 sm:grid-cols-[7.6rem_1fr]"><b class="text-[40px] sm:text-5xl font-bold leading-none tracking-tight">5</b><span>software energi: PVsyst, HelioScope, HOMER Energy, LEAP, dan EDGE</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== PENGALAMAN ==================== -->
+<section id="pengalaman" class="wadah pb-16 lg:pb-24">
+  <h2 class="judul">Tiga dari empat magang saya jalani sambil memimpin HIMSNER</h2>
+  <!-- Posisi batang: --a = bulan mulai, --b = bulan selesai, dihitung dari Agustus 2025 = 0 -->
+  <div class="gantt mt-8 lg:mt-10">
+    <div class="bulan">
+      <span class="petunjuk self-end pb-[5px]">Buka tiap baris untuk rinciannya</span>
+      <div id="bulan" aria-hidden="true"></div>
+    </div>
+
+    <details class="baris" name="pengalaman" open>
+      <summary>
+        <h3 class="info">ICENERGY Institute<span class="peran">Intern, Audit Energi, Gedung Hijau, dan Energi Terbarukan</span></h3>
+        <span class="lajur" style="--a:13;--b:16"><i class="batang"></i><span class="periode kiri">Sep – Nov 2026</span></span>
+        <span class="panah" data-icon="chevron-down"></span>
+      </summary>
+      <div class="rincian">
+        <dl>
+          <dt>Perusahaan</dt><dd>PT ICE Pusat Studi</dd>
+          <dt>Lokasi</dt><dd>Jakarta Selatan</dd>
+          <dt>Periode</dt><dd>1 September – 30 November 2026</dd>
+        </dl>
+        <ul class="butir">
+          <li>Membantu audit energi gedung, dari survei peralatan dan data beban sampai perbandingan intensitas konsumsi energi (IKE).</li>
+          <li>Mengevaluasi data <span lang="en">Power Quality Analyzer</span> (PQA) untuk melihat kualitas daya listrik gedung.</li>
+          <li>Ikut studi dan asesmen PLTS, serta mendukung asesmen gedung hijau EDGE.</li>
+          <li>Proyek yang saya ikuti: Pakuwon Tower, Plaza Blok M, Kantor Kecamatan Kalideres, SDN 3 Rawa Buaya, dan Sudinakertransgi Jakarta Barat.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="baris" name="pengalaman">
+      <summary>
+        <h3 class="info">Sekretariat Jenderal DPR RI<span class="peran">Intern, <span lang="en">Building &amp; Installation</span></span></h3>
+        <span class="lajur" style="--a:12;--b:13"><i class="batang"></i><span class="periode kiri">Agustus 2026</span></span>
+        <span class="panah" data-icon="chevron-down"></span>
+      </summary>
+      <div class="rincian">
+        <dl>
+          <dt>Unit</dt><dd>Bagian Gedung dan Instalasi</dd>
+          <dt>Lokasi</dt><dd>Senayan, Jakarta</dd>
+          <dt>Periode</dt><dd>1 – 31 Agustus 2026</dd>
+        </dl>
+        <ul class="butir">
+          <li>Menelusuri gangguan listrik dan mengerjakan perbaikan ringan di beberapa zona gedung.</li>
+          <li>Membantu pemantauan distribusi daya dan koordinasi vendor untuk perawatan peralatan.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="baris" name="pengalaman">
+      <summary>
+        <h3 class="info">PLTA Cirata<span class="peran">Intern, <span lang="en">System Owner</span></span></h3>
+        <span class="lajur" style="--a:6;--b:7"><i class="batang"></i><span class="periode">Februari 2026</span></span>
+        <span class="panah" data-icon="chevron-down"></span>
+      </summary>
+      <div class="rincian">
+        <dl>
+          <dt>Perusahaan</dt><dd>PT PLN Nusantara Power</dd>
+          <dt>Lokasi</dt><dd>Purwakarta, Jawa Barat</dd>
+          <dt>Periode</dt><dd>2 – 27 Februari 2026</dd>
+        </dl>
+        <ul class="butir">
+          <li>Berkoordinasi dengan vendor soal spesifikasi teknis sensor, filter, dan sistem otomasi.</li>
+          <li>Menganalisis kejadian <span lang="en">reverse power</span>: mencari akar masalahnya, lalu mengusulkan pencegahan.</li>
+          <li>Mengenal manajemen aset, strategi pemeliharaan, dan <span lang="en">outage management</span> di pembangkit.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="baris" name="pengalaman">
+      <summary>
+        <h3 class="info">Wärtsilä, PLTMGU Lombok Peaker<span class="peran">Intern, <span lang="en">Operation &amp; Maintenance</span> (O&amp;M)</span></h3>
+        <span class="lajur" style="--a:.1;--b:1.17"><i class="batang"></i><span class="periode">Agu – Sep 2025</span></span>
+        <span class="panah" data-icon="chevron-down"></span>
+      </summary>
+      <div class="rincian">
+        <dl>
+          <dt>Perusahaan</dt><dd>PT Wärtsilä Indonesia</dd>
+          <dt>Lokasi</dt><dd>Lombok, Nusa Tenggara Barat</dd>
+          <dt>Periode</dt><dd>4 Agustus – 5 September 2025</dd>
+        </dl>
+        <ul class="butir">
+          <li>Memantau operasi pembangkit <span lang="en">dual-fuel</span> dan pengelolaan bahan bakarnya, serta menganalisis beban malam hari.</li>
+          <li>Mengerjakan pemeliharaan preventif dan perbaikan mekanik pada pompa, injektor, dan roda gigi.</li>
+          <li>Merawat sistem bantu pembangkit, termasuk pengolahan air dan pendingin.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="baris" name="pengalaman">
+      <summary>
+        <h3 class="info">HIMSNER ITPLN<span class="peran">Ketua Himpunan, Kabinet MAHARDHIKA 2025/2026</span></h3>
+        <span class="lajur" style="--a:3;--b:16"><i class="batang org"></i><span class="periode dalam">Nov 2025 – Nov 2026</span></span>
+        <span class="panah" data-icon="chevron-down"></span>
+      </summary>
+      <div class="rincian">
+        <dl>
+          <dt>Organisasi</dt><dd>Himpunan Mahasiswa Teknik Sistem Energi</dd>
+          <dt>Skala</dt><dd>63 pengurus, 3 biro, 5 departemen</dd>
+          <dt>Periode</dt><dd>November 2025 – November 2026</dd>
+        </dl>
+        <ul class="butir">
+          <li>Memimpin 63 pengurus selama satu periode penuh: menetapkan prioritas program dan membagi tanggung jawab antar tim.</li>
+          <li>Memantau jalannya program lewat evaluasi dan dokumentasi tertulis.</li>
+          <li>Menutup periode dengan laporan pertanggungjawaban dan serah terima ke pengurus berikutnya.</li>
+          <li><span lang="en">Co-organizer</span> CATALYST 2026, program penyambutan mahasiswa baru Teknik Sistem Energi ITPLN.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ==================== PROYEK ==================== -->
+<section id="proyek" class="bg-panel py-16 lg:py-24">
+  <div class="wadah">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <h2 class="judul">Proyek saya mencakup perangkat keras, web, dan riset</h2>
+      <div class="saring" id="saring" role="group" aria-label="Saring proyek menurut kategori">
+        <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-saring="energi" aria-pressed="false">Energi Terbarukan &amp; Audit</button>
+        <button type="button" data-saring="web" aria-pressed="false">Pengembangan Web</button>
+        <button type="button" data-saring="riset" aria-pressed="false">Riset</button>
+      </div>
+    </div>
+    <p class="sr-only" id="jumlah" role="status"></p>
+
+    <div class="galeri mt-9" id="galeri" data-n="4">
+
+      <!-- Proyek 1 -->
+      <article class="kartu lebar" data-kategori="energi">
+        <div class="papan">
+          <svg class="gbr luas" viewBox="0 0 640 330" aria-hidden="true">
+            <g stroke-width="2.4"><path class="m" d="M96 156c0 26-6 44 0 74M286 156c0 26-6 44 0 74M476 156c0 26-6 44 0 74"/><path d="M164 156c0 26 6 44 0 74M354 156c0 26 6 44 0 74M544 156c0 26 6 44 0 74"/></g>
+            <g><path d="M108 32v-7a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v7M298 32v-7a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v7M488 32v-7a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v7"/><rect class="isi" x="50" y="32" width="160" height="118" rx="8"/><rect class="isi" x="240" y="32" width="160" height="118" rx="8"/><rect class="isi" x="430" y="32" width="160" height="118" rx="8"/></g>
+            <g><rect class="isi" x="86" y="144" width="20" height="12" rx="2"/><rect class="isi" x="154" y="144" width="20" height="12" rx="2"/><rect class="isi" x="276" y="144" width="20" height="12" rx="2"/><rect class="isi" x="344" y="144" width="20" height="12" rx="2"/><rect class="isi" x="466" y="144" width="20" height="12" rx="2"/><rect class="isi" x="534" y="144" width="20" height="12" rx="2"/></g>
+            <!-- PLTMH: roda turbin dan pancaran air -->
+            <g transform="translate(138 76)"><circle r="21"/><circle r="6"/><g id="sudu"><path d="M0-21q6-6 11-3M0-6v-15"/><path transform="rotate(60)" d="M0-21q6-6 11-3M0-6v-15"/><path transform="rotate(120)" d="M0-21q6-6 11-3M0-6v-15"/><path transform="rotate(180)" d="M0-21q6-6 11-3M0-6v-15"/><path transform="rotate(240)" d="M0-21q6-6 11-3M0-6v-15"/><path transform="rotate(300)" d="M0-21q6-6 11-3M0-6v-15"/></g><path class="m" d="M-70-24h22l9 4-9 4h-22M-36-20h16"/></g>
+            <!-- PLTS -->
+            <g><circle cx="272" cy="54" r="8"/><path class="tipis" d="M272 41v-3m0 32v-3m13-13h3m-32 0h3m22-9 2-2m-22 22 2-2m18 0 2 2m-22-22 2 2"/><path class="mt m" d="M294 100l18-44h54l-18 44z"/><path class="m" d="M312 100l18-44M330 100l18-44M300 85.300h54M306 70.600h54"/><path d="M308 100v8m26-8v8"/></g>
+            <!-- PLTB -->
+            <g transform="translate(510 72)"><path d="M-2 4l-2 34h8L2 4"/><path class="isi" d="M0 0C5-5 5-20 1-32h-2C-4-20-4-6 0 0Z"/><path class="isi" transform="rotate(120)" d="M0 0C5-5 5-20 1-32h-2C-4-20-4-6 0 0Z"/><path class="isi" transform="rotate(240)" d="M0 0C5-5 5-20 1-32h-2C-4-20-4-6 0 0Z"/><circle class="isi" r="4"/></g>
+            <g text-anchor="middle"><text class="b" x="130" y="136">PLTMH</text><text class="b" x="320" y="136">PLTS</text><text class="b" x="510" y="136">PLTB</text></g>
+            <g text-anchor="end"><text x="83" y="200">AC</text><text x="273" y="200">AC</text><text x="463" y="200">AC</text></g><text x="177" y="200">DC</text><text x="367" y="200">DC</text><text x="557" y="200">DC</text>
+            <!-- Kit hybrid pusat -->
+            <rect class="isi" x="50" y="236" width="540" height="80" rx="8"/>
+            <g><rect class="isi" x="86" y="230" width="20" height="12" rx="2"/><rect class="isi" x="154" y="230" width="20" height="12" rx="2"/><rect class="isi" x="276" y="230" width="20" height="12" rx="2"/><rect class="isi" x="344" y="230" width="20" height="12" rx="2"/><rect class="isi" x="466" y="230" width="20" height="12" rx="2"/><rect class="isi" x="534" y="230" width="20" height="12" rx="2"/></g>
+            <rect x="74" y="256" width="92" height="42" rx="4"/><path class="m" d="M82 277q9.500-22 19 0t19 0 19 0 19 0"/>
+            <circle cx="204" cy="277" r="17"/><path d="M204 277l9-10"/>
+            <text class="b" x="320" y="283" text-anchor="middle">Kit hybrid pusat</text>
+            <circle cx="436" cy="277" r="17"/><circle cx="436" cy="277" r="10"/>
+            <path class="mt m" d="M526 288v-4c-5-3-8-8-8-13a14 14 0 0 1 28 0c0 5-3 10-8 13v4z"/><path d="M527 293h10m-8 5h6"/><path class="m tipis" d="M508 262l-5-3m52 3 5-3m-61 14h-5m67 0h5"/>
+          </svg>
+        </div>
+        <div class="naskah">
+          <h3>Hybrid Renewable Energy Training Kit</h3>
+          <p>Kit praktikum modular yang menyatukan mikrohidro, surya, dan bayu dalam satu sistem.</p>
+          <div class="bawah"><span>Capstone Design, tahap perancangan</span><button class="buka" type="button" aria-haspopup="dialog">Lihat detail<span data-icon="arrow-right"></span></button></div>
+        </div>
+        <div class="detail" hidden>
+          <div class="teks">
+            <p>Mahasiswa bisa mempelajari tiap pembangkit secara terpisah, lalu melihat apa yang terjadi saat ketiganya digabung dalam satu sistem.</p>
+            <h4>Rancangannya</h4>
+            <ul class="butir">
+              <li>Empat bagian modular: kit PLTMH, kit PLTS, kit PLTB, dan kit hybrid pusat.</li>
+              <li>Kit hybrid pusat menerima 3 input AC dari keluaran inverter tiap pembangkit.</li>
+              <li>Kit yang sama menerima 3 input DC dari keluaran <span lang="en">Solar Charge Controller</span> (SCC), sehingga jalur AC dan DC bisa dibandingkan.</li>
+            </ul>
+          </div>
+          <dl>
+            <div><dt>Status</dt><dd>Capstone Design, tahap perancangan</dd></div>
+            <div><dt>Sumber energi</dt><dd>PLTMH, PLTS, PLTB</dd></div>
+            <div><dt>Input kit pusat</dt><dd>3 AC dan 3 DC</dd></div>
+            <div><dt>Susunan</dt><dd>4 bagian modular</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- Proyek 2 -->
+      <article class="kartu" data-kategori="energi web">
+        <div class="papan">
+          <svg class="gbr" viewBox="0 0 460 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <!-- Keran dan gelas ukur -->
+            <path d="M28 58v44M28 70h52M28 90h40"/><path class="isi" d="M80 62h34q30 0 30 32v16h-22V98q0-8-9-8H80z"/><path d="M97 62V46M80 46h34"/><path class="m" d="M128 114v96M138 114v96" stroke-width="2.200"/>
+            <path class="mt" stroke="none" d="M91 246h84l-6 66H97z"/><path d="M84 176h98l-12 140H96z"/><path d="M182 196h14q10 0 9 12l-4 44q-1 12-12 12h-13"/><path class="m" d="M90.500 246h85"/>
+            <path class="tipis" d="M92 200h16m-14 23h10m-8 23h16m-13 23h10m-8 23h15"/>
+            <!-- Ponsel -->
+            <rect class="isi" x="244" y="26" width="178" height="340" rx="22"/><rect x="254" y="38" width="158" height="330" rx="13" fill="#0B2230"/>
+            <text class="b" x="268" y="68">Audit debit</text><circle class="mi" cx="273" cy="86" r="4"/><text x="283" y="91">Offline</text>
+            <path class="tipis" d="M268 106h130M268 140h130M268 174h130"/>
+            <text x="268" y="129">Volume</text><text x="398" y="129" text-anchor="end" style="fill:#fff">500 ml</text>
+            <text x="268" y="163">Waktu</text><text x="398" y="163" text-anchor="end" style="fill:#fff">6,2 detik</text>
+            <rect class="mi" x="268" y="190" width="130" height="82" rx="10"/><text class="n" x="282" y="236" style="font-size:40px;font-weight:750;letter-spacing:-1px">4,8</text><text class="n" x="282" y="258">L/menit</text>
+            <rect x="268" y="286" width="130" height="34" rx="8"/><text x="333" y="308" text-anchor="middle" style="fill:#fff">Simpan</text>
+          </svg>
+        </div>
+        <div class="naskah">
+          <h3>Sanitary Water Flow Audit</h3>
+          <p>Aplikasi audit debit air saniter yang tetap jalan tanpa sinyal internet.</p>
+          <div class="bawah"><span>Progressive Web App</span><button class="buka" type="button" aria-haspopup="dialog">Lihat detail<span data-icon="arrow-right"></span></button></div>
+        </div>
+        <div class="detail" hidden>
+          <div class="teks">
+            <p>Aplikasi ini dibuat supaya debit tiap keran dan titik air bisa dicatat langsung di lokasi, tanpa menyalin ulang dari kertas.</p>
+            <h4>Yang bisa dilakukan</h4>
+            <ul class="butir">
+              <li>Berjalan <span lang="en">offline</span>, jadi audit di toilet atau pantry tidak bergantung pada sinyal.</li>
+              <li>Mengimpor dan mengekspor data dalam format CSV untuk diolah di Excel.</li>
+              <li>Bisa dipasang di ponsel seperti aplikasi biasa, tanpa lewat toko aplikasi.</li>
+            </ul>
+          </div>
+          <dl>
+            <div><dt>Jenis</dt><dd>Progressive Web App (PWA)</dd></div>
+            <div><dt>Teknologi</dt><dd>HTML, JavaScript, JSON</dd></div>
+            <div><dt>Data</dt><dd>Impor dan ekspor CSV</dd></div>
+            <div><dt>Koneksi</dt><dd>Bisa dipakai offline</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- Proyek 3 -->
+      <article class="kartu" data-kategori="web">
+        <div class="papan">
+          <svg class="gbr" viewBox="0 0 460 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <rect class="isi" x="34" y="34" width="282" height="330" rx="12"/><path d="M34 66h282"/><circle cx="52" cy="50" r="3.500"/><circle cx="65" cy="50" r="3.500"/><circle cx="78" cy="50" r="3.500"/><rect class="tipis" x="96" y="42" width="204" height="16" rx="8"/>
+            <path class="tipis" d="M54 168h242M54 134h242M54 100h242"/><path class="mt" stroke="none" d="M54 156l40-14 40 6 40-28 40 8 40-22 42-12v74H54z"/><path class="m" d="M54 156l40-14 40 6 40-28 40 8 40-22 42-12" stroke-width="2.400"/><circle class="mi" cx="296" cy="94" r="5"/>
+            <path d="M54 192h242M54 222h242M54 252h242M54 282h242M54 312h242M128 192v140M222 192v140"/>
+            <path stroke-width="7" opacity=".5" d="M64 207h40m34 0h62m-62 30h44m-108 0h48m-48 30h30m44 0h70m-144 30h46m28 0h38"/><path class="m" stroke-width="7" d="M240 207h42m-26 60h26m-50 30h50"/><path stroke-width="7" d="M248 237h34"/>
+            <g><path d="M316 118h34M316 188h34M316 258h34"/><path d="M344 113l7 5-7 5M344 183l7 5-7 5M344 253l7 5-7 5"/><path class="isi" d="M358 92h46l16 16v36h-62zM358 162h46l16 16v36h-62zM358 232h46l16 16v36h-62z"/><path d="M404 92v16h16M404 162v16h16M404 232v16h16"/><g text-anchor="middle"><text x="389" y="135">XLSX</text><text x="389" y="205">CSV</text><text x="389" y="275">JSON</text></g></g>
+          </svg>
+        </div>
+        <div class="naskah">
+          <h3>Personal Finance Tracking Workbook</h3>
+          <p>Buku kas pribadi satu halaman yang datanya tersimpan di perangkat sendiri.</p>
+          <div class="bawah"><span>Aplikasi web satu halaman</span><button class="buka" type="button" aria-haspopup="dialog">Lihat detail<span data-icon="arrow-right"></span></button></div>
+        </div>
+        <div class="detail" hidden>
+          <div class="teks">
+            <p>Aplikasi ini mencatat keuangan pribadi langsung di browser. Datanya tersimpan di perangkat pemakai, bukan di server.</p>
+            <h4>Yang bisa dilakukan</h4>
+            <ul class="butir">
+              <li>Menyimpan catatan lewat LocalStorage, jadi data tetap ada saat halaman dibuka lagi.</li>
+              <li>Mengekspor data ke Excel dan CSV untuk dianalisis lebih lanjut.</li>
+              <li>Membuat cadangan dalam format JSON supaya data bisa dipulihkan.</li>
+            </ul>
+          </div>
+          <dl>
+            <div><dt>Jenis</dt><dd>Aplikasi web satu halaman</dd></div>
+            <div><dt>Teknologi</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>Penyimpanan</dt><dd>LocalStorage di browser</dd></div>
+            <div><dt>Keluaran</dt><dd>Excel, CSV, dan cadangan JSON</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- Proyek 4 -->
+      <article class="kartu lebar" data-kategori="riset energi">
+        <div class="papan">
+          <svg class="gbr luas" viewBox="0 0 640 330" aria-hidden="true">
+            <path d="M30 262h580"/>
+            <!-- Sumber biomassa -->
+            <g><path class="mt m" d="M92 170c-26 0-40-18-36-38 4-22 22-34 36-52 14 18 32 30 36 52 4 20-10 38-36 38z"/><path class="m" d="M92 110v152M92 150l-17-14M92 138l15-13M92 178l14-12"/><path class="isi" d="M116 262l26-34 22 10 20-6 22 30z"/><path d="M138 250l8-6m10 10 9-5m-2-10 9 4m4 10 8-4m-46-10 7 3"/></g>
+            <!-- Truk di rute angkut -->
+            <g><path class="isi" d="M252 204h78v42h-78z"/><path class="isi" d="M330 218h22l14 16v12h-36z"/><path d="M336 224h13l9 10h-22z"/><path class="m" d="M256 204q10-14 20-6 8-12 18-4 10-10 18 0 10-4 14 10"/><circle class="isi" cx="272" cy="250" r="11"/><circle class="isi" cx="300" cy="250" r="11"/><circle class="isi" cx="350" cy="250" r="11"/><circle cx="272" cy="250" r="3"/><circle cx="300" cy="250" r="3"/><circle cx="350" cy="250" r="3"/></g>
+            <g class="tipis"><path d="M130 296h296M130 290v12M426 290v12M204 292v8M278 292v8M352 292v8"/></g><path d="M137 292l-7 4 7 4M419 292l7 4-7 4"/>
+            <!-- Pembangkit -->
+            <g><path class="isi" d="M440 262V160h66v102z"/><path class="isi" d="M506 262v-66h58v66z"/><path class="isi" d="M578 262l4-178h16l4 178z"/><path d="M582 104h16M581 124h18"/><path class="tipis" d="M592 72q-2-20 18-24t20-18"/><path d="M452 174h42M452 188h42"/><path class="mt m" d="M473 250c-14 0-20-10-16-20 3-9 12-12 14-24 12 8 22 18 20 30-1 9-8 14-18 14z"/><path d="M518 210h10v12h-10zm20 0h10v12h-10zM518 234h10v12h-10zm20 0h10v12h-10z"/><path d="M440 172l-34 34v18h34"/><path class="m" d="M384 186l20 15m-3-9 3 9-9-1"/><path d="M412 160l10 18m2-9-2 9-8-4"/></g>
+            <g><text x="92" y="66" text-anchor="middle">Biomassa</text><text x="278" y="320" text-anchor="middle">Jarak angkut</text><text x="476" y="144" text-anchor="middle">Co-firing di PLTU</text></g>
+          </svg>
+        </div>
+        <div class="naskah">
+          <h3>Audit Energi dan Rantai Pasok Biomass Co-firing</h3>
+          <p>Riset skripsi tentang audit energi fasilitas dan cara memasok biomassa secara optimal untuk PLTU.</p>
+          <div class="bawah"><span>Skripsi, dalam pengerjaan</span><button class="buka" type="button" aria-haspopup="dialog">Lihat detail<span data-icon="arrow-right"></span></button></div>
+        </div>
+        <div class="detail" hidden>
+          <div class="teks">
+            <p>Co-firing berarti sebagian batu bara di PLTU diganti dengan biomassa. Tantangannya ada di pasokan: bahan baku tersebar dan harus diangkut ke pembangkit.</p>
+            <h4>Yang diteliti</h4>
+            <ul class="butir">
+              <li>Perbandingan audit energi fasilitas.</li>
+              <li>Optimasi rantai pasok biomassa untuk co-firing.</li>
+            </ul>
+          </div>
+          <dl>
+            <div><dt>Status</dt><dd>Skripsi, dalam pengerjaan</dd></div>
+            <div><dt>Bidang</dt><dd>Teknik Sistem Energi</dd></div>
+            <div><dt>Target</dt><dd>Publikasi jurnal internasional</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== KEAHLIAN ==================== -->
+<section id="keahlian" class="wadah py-16 lg:py-24">
+  <h2 class="judul">Alat yang saya pakai, dan untuk apa saya memakainya</h2>
+  <p class="mt-5 text-redup"><span class="andal" aria-hidden="true" style="margin-left:-9px"></span>&ensp;Titik hijau menandai yang paling saya kuasai.</p>
+  <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-14">
+    <div>
+      <svg class="gbr tinta mb-5 max-w-[176px]" viewBox="0 0 176 92" aria-hidden="true"><path d="M4 84h168"/><path class="tipis putus" d="M12 84C18 26 60 8 96 8s66 24 70 76"/><circle class="mt m" cx="47" cy="25" r="8"/><path class="m tipis" d="M47 12V8m0 34v-4M34 25h-4m34 0h-4M38 16l-3-3m24 24-3-3m0-18 3-3M35 37l3-3"/><path class="isi" d="M58 72l20-34h52l-20 34z"/><path d="M75.300 72l20-34m-2.700 34l20-34M64.700 60.600h52M71.300 49.300h52"/><path d="M72 72v12m30-12v12"/><path class="isi" d="M136 84V52h22v32z"/><path d="M142 59h4v5h-4zm7 0h4v5h-4zm-7 11h4v5h-4zm7 0h4v5h-4z"/></svg>
+      <h3 class="pb-4 text-xl font-bold tracking-tight" lang="en">Energy Modeling &amp; Green Building</h3>
+      <dl class="alat">
+        <div><dt class="andal">PVsyst</dt><dd>Simulasi produksi dan rugi-rugi PLTS</dd></div>
+        <div><dt>HelioScope</dt><dd>Tata letak modul dan estimasi PLTS atap</dd></div>
+        <div><dt>HOMER Energy</dt><dd>Optimasi sistem energi hibrida</dd></div>
+        <div><dt>LEAP</dt><dd>Proyeksi permintaan energi dan emisi</dd></div>
+        <div><dt>EDGE (IFC)</dt><dd>Asesmen bangunan gedung hijau</dd></div>
+      </dl>
+    </div>
+    <div>
+      <svg class="gbr tinta mb-5 max-w-[176px]" viewBox="0 0 176 92" aria-hidden="true"><path d="M4 84h168"/><path class="isi" d="M30 12h116a5 5 0 0 1 5 5v55H25V17a5 5 0 0 1 5-5z"/><path d="M14 72h148l-6 12H20zM25 26h126"/><circle cx="34" cy="19" r="1.800"/><circle cx="41" cy="19" r="1.800"/><circle cx="48" cy="19" r="1.800"/><path class="m" d="M52 38l-11 10 11 10M80 38l11 10-11 10M71 35l-10 27" stroke-width="2.200"/><path d="M106 38h30m-30 10h20m-20 10h26"/></svg>
+      <h3 class="pb-4 text-xl font-bold tracking-tight" lang="en">Programming &amp; Web</h3>
+      <dl class="alat">
+        <div><dt>HTML, CSS, JavaScript</dt><dd>Aplikasi audit, keuangan, dan situs ini</dd></div>
+        <div><dt>Python</dt><dd>Perhitungan teknik dan otomasi data</dd></div>
+        <div><dt>MATLAB</dt><dd>Simulasi dan perhitungan numerik</dd></div>
+        <div><dt>C</dt><dd>Dasar pemrograman dan logika</dd></div>
+      </dl>
+    </div>
+    <div>
+      <svg class="gbr tinta mb-5 max-w-[176px]" viewBox="0 0 176 92" aria-hidden="true"><path d="M4 84h168M22 84V8"/><path class="tipis" d="M18 24h4m-4 20h4m-4 20h4"/><path class="isi" d="M34 84V30h18v54zM62 84V18h18v66zM118 84V40h18v44zM146 84V52h18v32z"/><path class="mt m" d="M90 84V56h18v28z"/><path class="putus" d="M22 46h148"/><path class="m" d="M99 24v22m-6-6 6 6 6-6"/></svg>
+      <h3 class="pb-4 text-xl font-bold tracking-tight" lang="en">Data &amp; Analysis</h3>
+      <dl class="alat">
+        <div><dt class="andal">Audit energi dan IKE</dt><dd>Menghitung intensitas energi gedung</dd></div>
+        <div><dt class="andal">Microsoft Excel</dt><dd>Perhitungan dan pengolahan data audit</dd></div>
+        <div><dt>Google Sheets</dt><dd>Rekap data bersama dan pelaporan</dd></div>
+        <div><dt>Power Quality Analyzer</dt><dd>Evaluasi kualitas daya listrik</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FORUM ==================== -->
+<section id="forum" class="bg-hijau-tua py-12 text-white lg:py-14">
+  <div class="wadah">
+    <h2 class="max-w-[26ch] text-[26px] font-bold leading-tight tracking-tight lg:max-w-none lg:text-3xl">Lima forum energi yang saya ikuti sepanjang 2026</h2>
+    <ul class="mt-7 grid gap-x-7 sm:grid-cols-2 lg:mt-9 lg:grid-cols-5 [&>li]:border-t [&>li]:border-white/40 [&>li]:py-3.5 [&>li]:font-semibold [&>li]:leading-snug">
+      <li>Indonesia Sustainable Energy Week (ISEW x Indosolar)</li>
+      <li>The 12th IndoEBTKE ConEx</li>
+      <li>Electricity Connect</li>
+      <li>Indonesia Sustainability 360 Forum</li>
+      <li>Your Energy Connect</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== KONTAK ==================== -->
+<section id="kontak" class="papan">
+  <div class="wadah grid gap-12 pt-16 pb-10 text-white lg:grid-cols-12 lg:gap-16 lg:pt-24 lg:pb-12">
+    <div class="lg:col-span-6">
+      <h2 class="judul">Punya proyek energi? Mari bicarakan.</h2>
+      <p class="mt-5 max-w-[52ch] text-[#D5E3E9]">Saya terbuka untuk magang, proyek konsultasi, riset, dan kolaborasi teknis. Pilih topiknya, pesan pembukanya sudah saya siapkan.</p>
+      <fieldset class="topik mt-7" id="topik">
+        <legend class="sr-only">Topik diskusi</legend>
+        <label><input type="radio" name="topik" value="magang"><span>Magang</span></label>
+        <label><input type="radio" name="topik" value="proyek konsultasi"><span>Proyek konsultasi</span></label>
+        <label><input type="radio" name="topik" value="riset"><span>Riset</span></label>
+        <label><input type="radio" name="topik" value="kolaborasi teknis"><span>Kolaborasi teknis</span></label>
+      </fieldset>
+      <p class="mt-6 max-w-[52ch] border-l-2 border-mint pl-4 text-[#D5E3E9]" id="pesan" role="status"></p>
+    </div>
+    <div class="lg:col-span-6" id="saluran">
+      <div class="saluran" data-kontak="whatsapp"><a><span data-icon="message-circle"></span><span><strong>WhatsApp</strong><small>Kirim pesan langsung</small></span></a></div>
+      <div class="saluran" data-kontak="email"><a><span data-icon="mail"></span><span><strong>Email</strong><small data-isi></small></span></a><button class="salin" id="salin" type="button"><span data-icon="copy"></span><span>Salin</span></button></div>
+      <div class="saluran" data-kontak="linkedin"><a><span data-icon="briefcase-business"></span><span><strong>LinkedIn</strong><small data-isi></small></span></a></div>
+      <div class="saluran" data-kontak="github"><a><span data-icon="code-xml"></span><span><strong>GitHub</strong><small data-isi></small></span></a></div>
+    </div>
+  </div>
+  <svg id="penutup" class="gbr" aria-hidden="true"></svg>
+</section>
+</main>
+
+<footer class="bg-navy-gelap text-[#C6D6DD]">
+  <div class="wadah flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-[15px]">
+    <p>© 2026 Mahardika Hilmy Dzaky Hidayah</p>
+    <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-white no-underline hover:underline" href="#beranda">Kembali ke atas<span data-icon="arrow-up"></span></a>
+  </div>
+</footer>
+
+<!-- Jendela detail proyek; isinya diambil dari kartu yang diklik -->
+<dialog id="jendela" aria-label="Detail proyek">
+  <button class="tutup" id="tutup" type="button"><span data-icon="x"></span>Tutup</button>
+  <div class="papan" id="gambar-jendela"></div>
+  <div class="lembar" id="isi-jendela"></div>
+</dialog>
+
+<script>
+/* ============================================================
+   KONFIGURASI: cukup ubah bagian ini untuk mengganti kontak.
+   Kosongkan ("") salah satu kontak untuk menyembunyikan tombolnya.
+   ============================================================ */
+const SITE_CONFIG = {
+  // Alamat email tujuan
+  email: "maharhildza@gmail.com",
+
+  // Nomor WhatsApp. Boleh diawali 0 atau 62, tanda baca dan spasi diabaikan
+  whatsapp: "0895342255336",
+
+  // Alamat lengkap profil, diawali https://
+  linkedin: "https://www.linkedin.com/in/maharhildza/",
+  github: "https://github.com/MAHARHILDZA",
+
+  // Foto profil (opsional): nama file di folder yang sama, mis. "foto.jpg", atau tautan https://
+  // Biarkan kosong kalau belum ada, tata letaknya tetap rapi.
+  foto: "",
+};
+
+/* ---------- Alat bantu ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* ---------- Kontak, topik pesan, dan foto ---------- */
+let topikAktif = "";
+function isiKontak() {
+  const c = SITE_CONFIG;
+  const wa = c.whatsapp.replace(/\D/g, "").replace(/^0/, "62");
+  const pesan = `Halo Mahardika, saya melihat portofolio Anda dan ingin berdiskusi${topikAktif ? " tentang " + topikAktif : ""}.`;
+  const subjek = topikAktif ? `Diskusi ${topikAktif}` : "Diskusi dari portofolio";
+  const tautan = {
+    whatsapp: wa && `https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`,
+    email: c.email && `mailto:${c.email}?subject=${encodeURIComponent(subjek)}&body=${encodeURIComponent(pesan)}`,
+    linkedin: c.linkedin,
+    github: c.github,
+  };
+  for (const baris of $$("[data-kontak]")) {
+    const jenis = baris.dataset.kontak;
+    baris.hidden = !tautan[jenis];
+    if (!tautan[jenis]) continue;
+    const a = $("a", baris);
+    a.href = tautan[jenis];
+    if (tautan[jenis].startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+    const teks = $("[data-isi]", baris);
+    if (teks) teks.textContent = c[jenis].replace(/^https?:\/\/(www\.)?|\/$/g, "");
+  }
+  $("#pesan").textContent = pesan;
+}
+function pilihTopik(topik) {
+  topikAktif = topik;
+  for (const r of $$("#topik input")) r.checked = r.value === topik;
+  isiKontak();
+}
+function kontak() {
+  isiKontak();
+  $("#topik").addEventListener("change", (e) => pilihTopik(e.target.value));
+  $("#salin").addEventListener("click", async (e) => {
+    const label = $("span:last-child", e.currentTarget);
+    try { await navigator.clipboard.writeText(SITE_CONFIG.email); label.textContent = "Tersalin"; }
+    catch { label.textContent = "Salin manual"; }
+    setTimeout(() => (label.textContent = "Salin"), 2000);
+  });
+  if (SITE_CONFIG.foto) {
+    const foto = new Image();
+    foto.src = SITE_CONFIG.foto;
+    foto.alt = "Foto Mahardika Hilmy Dzaky Hidayah";
+    foto.onload = () => $("#kop").before(foto);
+    foto.className = "mb-0 block aspect-[4/3] w-full border-[1.5px] border-b-0 border-navy object-cover object-[50%_20%]";
+  }
+}
+
+/* ---------- Navigasi ---------- */
+function navigasi() {
+  const kepala = $("#kepala"), tombol = $("#buka-menu");
+  const atur = () => kepala.classList.toggle("padat", scrollY > 24);
+  addEventListener("scroll", atur, { passive: true });
+  atur();
+  const buka = (ya) => { kepala.classList.toggle("menu-terbuka", ya); tombol.setAttribute("aria-expanded", ya); };
+  tombol.addEventListener("click", () => buka(tombol.getAttribute("aria-expanded") !== "true"));
+  $("#menu").addEventListener("click", (e) => e.target.closest("a") && buka(false));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && tombol.getAttribute("aria-expanded") === "true") { buka(false); tombol.focus(); } });
+  // Tandai menu sesuai bagian yang sedang dibaca
+  const pengamat = new IntersectionObserver((daftar) => {
+    for (const d of daftar) {
+      const a = $(`#menu a[href="#${d.target.id}"]`);
+      if (a) d.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    }
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  $$("main > section").forEach((s) => pengamat.observe(s));
+}
+
+/* ---------- Label bulan di linimasa dan label jam di hero ---------- */
+function label() {
+  const nama = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  $("#bulan").innerHTML = Array.from({ length: 17 }, (_, i) => `<span style="--n:${i}">${nama[(i + 7) % 12]}</span>`).join("")
+    + `<b style="--n:0">2025</b><b style="--n:5">2026</b>`;
+  $("#sumbu").innerHTML = [0, 3, 6, 9, 12, 15, 18, 21, 24].map((j) => `<span style="--j:${j}">${String(j).padStart(2, "0")}</span>`).join("");
+}
+
+/* ---------- Proyek: filter dan jendela detail ---------- */
+function proyek() {
+  const galeri = $("#galeri"), kartu = $$(".kartu"), jendela = $("#jendela");
+  $("#saring").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $$("button", e.currentTarget).forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const terapkan = () => {
+      const tampil = kartu.filter((k) => {
+        const cocok = b.dataset.saring === "semua" || k.dataset.kategori.split(" ").includes(b.dataset.saring);
+        k.hidden = !cocok;
+        return cocok;
+      });
+      galeri.dataset.n = tampil.length;
+      $("#jumlah").textContent = `Menampilkan ${tampil.length} proyek`;
+    };
+    const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.startViewTransition && !tenang ? document.startViewTransition(terapkan) : terapkan();
+  });
+
+  for (const k of kartu) {
+    $(".buka", k).addEventListener("click", () => {
+      const judul = $("h3", k).textContent;
+      $("#gambar-jendela").replaceChildren($(".gbr", k).cloneNode(true));
+      $("#gambar-jendela .gbr").setAttribute("preserveAspectRatio", "xMidYMid meet");
+      const isi = $(".detail", k).cloneNode(true), h = document.createElement("h3"), ajak = document.createElement("a");
+      h.id = "judul-jendela";
+      h.textContent = judul;
+      ajak.className = "tombol hijau mt-7";
+      ajak.href = "#kontak";
+      ajak.textContent = "Diskusikan proyek ini";
+      ajak.addEventListener("click", () => { jendela.close(); pilihTopik("proyek " + judul); });
+      $(".teks", isi).prepend(h);
+      $(".teks", isi).append(ajak);
+      $("#isi-jendela").replaceChildren(...isi.children);
+      jendela.setAttribute("aria-label", "Detail proyek " + judul);
+      document.documentElement.style.setProperty("--bilah-gulir", innerWidth - document.documentElement.clientWidth + "px");
+      jendela.showModal();
+      jendela.scrollTop = 0;
+    });
+  }
+  $("#tutup").addEventListener("click", () => jendela.close());
+  jendela.addEventListener("click", (e) => e.target === jendela && jendela.close());
+}
+
+/* ---------- Hero: satu hari sistem hibrida ----------
+   Bentuk bukit dan gedung dihitung dari kurva di bawah ini.
+   Angkanya ilustrasi (daya relatif), bukan hasil pengukuran. */
+function adegan() {
+  const hero = $("#beranda"), svg = $("#adegan"), penutup = $("#penutup"), jam = $("#jam"), putar = $("#putar"), kepala = $("#kepala");
+  const PI = Math.PI, TEPI = 14; // TEPI = setengah lebar kenop, supaya kenop tepat di bawah garis jam
+  const air = () => 1.3;
+  const angin = (j) => 0.72 + 0.42 * Math.cos(((j - 21) / 12) * PI) + 0.1 * Math.sin(j * 1.7);
+  const surya = (j) => (j <= 6 || j >= 18 ? 0 : 2.5 * Math.sin(((j - 6) / 12) * PI) ** 1.6);
+  const beban = (j) => 0.95 + 0.5 * Math.exp(-(((j - 9.5) / 3.2) ** 2)) + 1.75 * Math.exp(-(((j - 19.2) / 1.9) ** 2));
+  const darat = (j) => air(j) + angin(j);
+  const total = (j) => darat(j) + surya(j);
+
+  /* ----- Bentuk ----- */
+  function bentuk(L, T, s) {
+    const k = Math.min(T * 0.155, L * 0.075); // piksel per satuan daya
+    const X = (j) => TEPI + (j / 24) * (L - 2 * TEPI), Y = (v) => T - v * k;
+    const tepi = (f) => Array.from({ length: 121 }, (_, i) => -1.25 + (i * 26.5) / 120).map((j) => `${X(j).toFixed(1)} ${Y(f(j)).toFixed(1)}`).join("L");
+
+    // Turbin angin: [jam, tinggi menara, panjang bilah, lebar layar minimum]
+    const bilah = (r) => `M0 0C${r * 0.09} ${-r * 0.12} ${r * 0.08} ${-r * 0.5} ${r * 0.012} ${-r}H${-r * 0.012}C${-r * 0.03} ${-r * 0.6} ${-r * 0.05} ${-r * 0.2} 0 0Z`;
+    const turbin = [[1.5, 116, 60, 700], [4.3, 84, 44, 0], [18.4, 132, 70, 700], [20, 96, 50, 1000], [21.9, 292, 146, 0]]
+      .filter((t) => L >= t[3]).map(([j, t, r]) => {
+        const x = X(j), dasar = Y(darat(j)) + 8, y = dasar - t * s;
+        return `<path d="M${x - 4 * s} ${dasar}L${x - 1.8 * s} ${y}h${3.6 * s}L${x + 4 * s} ${dasar}Z"/><g transform="translate(${x} ${y})"><g class="baling" style="--p:${6 + r / 16}s">${[0, 120, 240].map((a) => `<path transform="rotate(${a})" d="${bilah(r * s)}"/>`).join("")}</g><circle r="${4.5 * s}"/></g>`;
+      }).join("");
+
+    // Gedung: tinggi tiap gedung = beban pada jam itu
+    const petak = (L - 2 * TEPI) / 24, lebar = petak * 0.74, kolom = petak > 40 ? 3 : petak > 22 ? 2 : 1, lk = kolom === 1 ? 4 : 6;
+    const gedung = [], nyala = ["", "", "", ""];
+    let acak = 11;
+    for (let i = 0; i < 24; i++) {
+      const x = X(i) + (petak - lebar) / 2, y = Y(beban(i + 0.5)), m = i % 4, sela = (lebar - kolom * lk) / (kolom + 1);
+      const atap = m === 1 ? `V${y}h${lebar * 0.3}v${-7 * s}h${lebar * 0.4}v${7 * s}H${x + lebar}` : m === 3 ? `V${y + 8 * s}L${x + lebar} ${y - 2 * s}` : `V${y}H${x + lebar}`;
+      gedung.push(`M${x} ${T}${atap}V${T}Z`);
+      for (let b = y + 14 * s; b < T - 14; b += 15) for (let c = 0; c < kolom; c++) {
+        acak = (acak * 16807) % 2147483647;
+        nyala[acak % 4] += `M${(x + sela + c * (lk + sela)).toFixed(1)} ${b.toFixed(1)}h${lk}v7h${-lk}z`;
+      }
+    }
+    return { k, X, Y, tepi, turbin, gedung, nyala };
+  }
+
+  let b, L, T, s, bagian;
+  function gambar() {
+    ({ width: L, height: T } = svg.getBoundingClientRect());
+    if (!L || !T) return;
+    s = Math.max(0.56, Math.min(1, T / 400));
+    b = bentuk(L, T, s);
+    const { k, X, Y, tepi, turbin, gedung, nyala } = b;
+    svg.setAttribute("viewBox", `0 0 ${L} ${T}`);
+    const bukit = (f, w) => `<path fill="var(${w})" d="M${tepi(f)}V${T + 2}H-20Z"/><path d="M${tepi(f)}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>`;
+
+    // Modul surya berjajar mengikuti lereng, dengan jarak yang sama sepanjang lengkungnya
+    let modul = "", jarak = 0, ke = 0, lalu;
+    for (let j = 8; j <= 16; j += 0.02) {
+      const x = X(j), y = Y(total(j));
+      if (lalu) jarak += Math.hypot(x - lalu[0], y - lalu[1]);
+      lalu = [x, y];
+      if (jarak < ke * 37 * s + 8) continue;
+      ke++;
+      const sudut = (Math.atan2(Y(total(j + 0.2)) - Y(total(j - 0.2)), X(j + 0.2) - X(j - 0.2)) * 180) / PI;
+      for (let r = 0; r < (L < 1000 ? 1 : 2); r++)
+        modul += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${sudut.toFixed(1)}) translate(0 ${(12 + r * 20) * s})"><rect x="${-14 * s}" width="${28 * s}" height="${13 * s}" rx="1"/><path d="M${-4.7 * s} 0v${13 * s}M${4.7 * s} 0v${13 * s}M${-14 * s} ${6.5 * s}h${28 * s}"/></g>`;
+    }
+
+    const label = (j, y, t) => `<text x="${X(j)}" y="${y}">${t}</text>`;
+    svg.innerHTML = `
+      <g class="benda"><g class="matahari" fill="var(--matahari)"><circle r="${38 * s}" opacity=".28"/><circle r="${25 * s}"/></g><path class="bulan-sabit" fill="#E8F1F3" d="M${6 * s} ${-17 * s}a${18 * s} ${18 * s} 0 1 0 ${11 * s} ${23 * s}a${15 * s} ${15 * s} 0 0 1 ${-11 * s} ${-23 * s}Z"/></g>
+      ${bukit(total, "--surya")}
+      <g fill="var(--modul)" stroke="#fff" stroke-opacity=".35" stroke-width=".8">${modul}</g>
+      <g class="turbin" fill="var(--turbin)">${turbin}</g>
+      ${bukit(darat, "--angin")}
+      ${bukit(air, "--air")}
+      <path class="gedung" fill="var(--gedung)" d="${gedung.join("")}"/>
+      <path class="sorot" fill="var(--sorot)"/>
+      <path class="kaca" fill="var(--kaca)" d="${nyala.join("")}"/>
+      ${nyala.map((d, i) => `<path fill="#FBD38A" style="opacity:var(--n${i})" d="${d}"/>`).join("")}
+      <line class="garis-jam" stroke="var(--teks-hero)" stroke-width="1.5" stroke-dasharray="3 5"/>
+      <g fill="var(--teks-hero)" text-anchor="middle" font-weight="650" font-size="${L < 700 ? 13 : 15}">${label(12, Y(total(12)) + (L < 1000 ? 50 : 74 * s), "Surya")}${label(3, Y(darat(3)) + 19, "Angin")}${k > 42 ? `<g fill="#fff">${label(3, Y(1.3) + 15, "Air")}</g>` : ""}</g>`;
+    bagian = Object.fromEntries(["benda", "matahari", "bulan-sabit", "sorot", "garis-jam"].map((n) => [n, $("." + n, svg)]));
+  }
+
+  // Penutup halaman: lanskap yang sama, digambar sebagai gambar teknik
+  function gambarPenutup() {
+    const { width: L, height: T } = penutup.getBoundingClientRect();
+    if (!L || !T) return;
+    const { tepi, turbin, gedung, nyala } = bentuk(L, T, Math.max(0.36, T / 560));
+    penutup.setAttribute("viewBox", `0 0 ${L} ${T}`);
+    penutup.innerHTML = `<g fill="var(--navy)"><path d="M${tepi(total)}V${T + 9}H-20Z"/>${turbin}<path d="M${tepi(darat)}V${T + 9}H-20Z"/><path class="m" d="${gedung.join("")}"/></g><path class="tipis" d="${nyala.join("")}"/>`;
+  }
+
+  /* ----- Warna per jam. Nilai di antara dua baris dicampur otomatis. ----- */
+  const KUNCI = ["--langit1", "--langit2", "--langit3", "--langit4", "--surya", "--angin", "--air", "--modul", "--matahari"];
+  const MALAM = "071722 0B2433 123646 1D4B5B 1F4F58 15414B 0E3341 0F2F3D FF9D4D";
+  const SIANG = "B7DDE9 D3EBF0 E8F4F0 F5F9EE A9DDBF 4BAF8C 1A7893 1B4F68 FFD162";
+  const WARNA = [
+    [0, MALAM], [4.75, MALAM],
+    [5.4, "0E2B3B 2F566B 8B8A93 DC9C72 2B625F 1B4F53 104353 0F2F3D FF9D4D"],
+    [6.25, "255167 44748A C3CBC2 F5CFA0 38766C 24655F 145065 12394B FFA452"],
+    [6.5, "8FBDCF B6D5DC E3EADF FBE3BE 7FC2A6 3F9C82 1A728C 1B4F68 FFB85A"],
+    [9, SIANG], [15, SIANG],
+    [16.75, "7DB1C4 ACCCD1 DDE1CF FADDAA 88C4A4 3D9A80 1A708A 1B4F68 FFAE4D"],
+    [17, "1C465B 43748A C8CDBF F8D09A 3B7A6D 25705F 145A74 12394B FFA049"],
+    [17.5, "123648 41718A C3C9BD F6C98E 38766A 20655B 12506A 12394B FF9A47"],
+    [18.25, "0E2B3B 2F566B 8B8A93 DB9164 2B625E 1B5254 104353 0F2F3D FF9A47"],
+    [19, MALAM], [24, MALAM],
+  ].map(([j, w]) => [j, w.split(" ").map((h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)))]);
+  const warnaDi = (j) => {
+    const i = Math.max(1, WARNA.findIndex(([x]) => x >= j)), [a, wa] = WARNA[i - 1], [z, wz] = WARNA[i], p = (j - a) / (z - a);
+    return wa.map((c, n) => c.map((v, m) => Math.round(v + (wz[n][m] - v) * p)));
+  };
+  // Kecerahan warna (WCAG), untuk memilih teks putih atau navy yang kontrasnya paling tinggi
+  const cerah = (c) => c.reduce((n, v, i) => n + [0.2126, 0.7152, 0.0722][i] * ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), 0.05);
+  const lampu = (j) => (j < 5 ? 0.25 : j < 7 ? 0.5 - (j - 5) * 0.25 : j < 16.5 ? 0 : j < 18.5 ? (j - 16.5) / 2 : j < 21.5 ? 1 : 1 - (j - 21.5) * 0.3);
+
+  const cerita = (j) => {
+    if (j < 6) return "Dini hari: beban rendah, air dan angin mencukupi.";
+    if (j < 7.5) return "Fajar: surya mulai menyumbang daya.";
+    if (j < 10) return "Pagi: beban naik, surya ikut naik.";
+    if (j < 15) return "Siang: pasokan surya melebihi beban, sisanya bisa disimpan.";
+    if (j < 17) return "Sore: surya turun menjelang beban puncak.";
+    if (j < 21.5) return beban(j) > total(j) ? "Beban puncak: pasokan kurang, baterai membantu." : "Beban puncak: angin dan air memikul beban.";
+    return "Malam: beban turun, angin masih kuat.";
+  };
+
+  function atur(j) {
+    const w = warnaDi(j), langit = cerah(w[0]), gelap = 1.05 / langit >= langit / 0.0643, malam = j < 5.4 || j > 18.6;
+    const nilai = {
+      "--teks-hero": gelap ? "#fff" : "#0B2230",
+      "--gedung": gelap ? "#071A25C7" : "#FFFFFF8C",
+      "--kaca": gelap ? "#BFE0EE26" : "#0B223052",
+      "--turbin": malam ? "#8FB3C2" : gelap ? "#F1F6F7" : "#2F5F72",
+      "--sorot": gelap ? "#8CE3C0" : "#047857",
+    };
+    KUNCI.forEach((n, i) => (nilai[n] = `rgb(${w[i].join(" ")})`));
+    [0.1, 0.35, 0.6, 0.85].forEach((batas, i) => (nilai["--n" + i] = Math.max(0, Math.min(1, (lampu(j) - batas) * 5)).toFixed(2)));
+    for (const n in nilai) hero.style.setProperty(n, nilai[n]);
+    kepala.style.setProperty("--teks-hero", nilai["--teks-hero"]);
+    hero.classList.toggle("terang", !gelap);
+
+    if (bagian) {
+      const { X, Y, gedung } = b, x = X(j), i = Math.min(23, Math.floor(j)), puncak = Y(total(j));
+      const y = malam ? Y(darat(j)) - 118 * s : puncak + (12 - 104 * Math.sin(((j - 6) / 12) * PI)) * s;
+      bagian.benda.setAttribute("transform", `translate(${x} ${y})`);
+      bagian.matahari.style.display = malam ? "none" : "";
+      bagian["bulan-sabit"].style.display = malam ? "" : "none";
+      bagian.sorot.setAttribute("d", gedung[i]);
+      const garis = { x1: x, x2: x, y1: malam ? y + 28 * s : Math.min(y + 30 * s, puncak), y2: Y(beban(i + 0.5)) - 3 };
+      for (const n in garis) bagian["garis-jam"].setAttribute(n, garis[n]);
+    }
+
+    const ps = Math.round((surya(j) / total(j)) * 100), pa = Math.round((angin(j) / total(j)) * 100), pr = 100 - ps - pa;
+    const pukul = `${String(Math.floor(j)).padStart(2, "0")}.${String(Math.floor((j % 1) * 60)).padStart(2, "0")}`;
+    const teks = { "#pukul": pukul, "#b-surya": ps + "%", "#b-angin": pa + "%", "#b-air": pr + "%", "#cerita": cerita(j) };
+    for (const n in teks) $(n).textContent = teks[n];
+    jam.setAttribute("aria-valuetext", `Pukul ${pukul}, surya ${ps} persen, angin ${pa} persen, air ${pr} persen`);
+  }
+
+  /* ----- Kendali: putar satu hari, geser kenop, atau geser langsung di gambar ----- */
+  let gerak = 0;
+  const berhenti = () => {
+    cancelAnimationFrame(gerak);
+    gerak = 0;
+    putar.classList.remove("jalan");
+    hero.classList.remove("berjalan");
+    $("#label-putar").textContent = "Putar 24 jam";
+  };
+  putar.addEventListener("click", () => {
+    if (gerak) return berhenti();
+    const awal = +jam.value % 24, mulai = performance.now();
+    putar.classList.add("jalan");
+    hero.classList.add("berjalan");
+    $("#label-putar").textContent = "Jeda";
+    const langkah = (t) => {
+      const lewat = (Math.max(0, t - mulai) / 14000) * 24; // satu hari = 14 detik
+      jam.value = lewat >= 24 ? awal : (awal + lewat) % 24;
+      atur(lewat >= 24 ? awal : (awal + lewat) % 24);
+      if (lewat >= 24) return berhenti();
+      gerak = requestAnimationFrame(langkah);
+    };
+    gerak = requestAnimationFrame(langkah);
+  });
+  jam.addEventListener("input", () => { berhenti(); atur(+jam.value); });
+  const dariPenunjuk = (e) => {
+    const r = svg.getBoundingClientRect();
+    jam.value = ((e.clientX - r.left - TEPI) / (r.width - 2 * TEPI)) * 24;
+    berhenti();
+    atur(+jam.value);
+  };
+  svg.addEventListener("pointerdown", (e) => { svg.setPointerCapture(e.pointerId); dariPenunjuk(e); });
+  svg.addEventListener("pointermove", (e) => svg.hasPointerCapture(e.pointerId) && dariPenunjuk(e));
+
+  new ResizeObserver(() => { gambar(); gambarPenutup(); atur(+jam.value); }).observe(svg);
+  gambar();
+  gambarPenutup();
+  atur(+jam.value);
+}
+
+/* ---------- Jalankan semua. Kalau satu bagian gagal, bagian lain tetap jalan. ---------- */
+for (const mulai of [label, kontak, navigasi, proyek, adegan]) {
+  try { mulai(); } catch (galat) { console.error(galat); }
+}
+</script>
+
+<!-- Ikon Lucide: hanya ikon yang dipakai yang diunduh.
+     Untuk menambah ikon, tulis <span data-icon="nama-ikon"></span> (daftar: lucide.dev/icons). -->
+<script type="module">
+  const LUCIDE = "https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/esm/";
+  try {
+    const { default: buat } = await import(LUCIDE + "createElement.mjs");
+    for (const el of document.querySelectorAll("[data-icon]")) {
+      import(`${LUCIDE}icons/${el.dataset.icon}.mjs`)
+        .then((ikon) => el.replaceChildren(buat(ikon.default, { "aria-hidden": "true" })))
+        .catch(() => el.remove());
+    }
+  } catch { /* Ikon gagal dimuat. Semua tombol tetap punya teks, jadi halaman tetap bisa dipakai. */ }
+</script>
+</body>
+</html>
